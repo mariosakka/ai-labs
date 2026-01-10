@@ -1,0 +1,46 @@
+{
+    "paths": {
+        "train": "train.csv",
+        "test": "test.csv",
+        "sample_submission": "sample_submission.csv"
+    },
+    "leak_protection": {
+        "elevation_blur_meters": 100.0,
+        "elevation_noise_std": 50.0,
+        "soil_type_noise_prob": 0.15,
+        "drop_soil_type": false
+    },
+    "checks": {
+        "check_leakage": true
+    },
+    "cv": {
+        "strategy": "spatial_group",
+        "n_spatial_clusters": 20,
+        "folds": 5,
+        "seeds": [
+            42,
+            2023,
+            1024,
+            1500,
+            777
+        ]
+    },
+    "train": {
+        "num_boost_round": 5000,
+        "early_stopping_rounds": 200
+    },
+    "lgb_params": {
+        "objective": "multiclass",
+        "metric": "multi_logloss",
+        "boosting_type": "gbdt",
+        "learning_rate": 0.02,
+        "num_leaves": 127,
+        "max_depth": 12,
+        "min_child_samples": 30,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 3.0,
+        "verbosity": -1,
+        "n_jobs": -1
+    }
+}

@@ -1,0 +1,28 @@
+Overview
+Goal: Use the environmental data (soil, terrain, and location) to determine the specific variety of the rice crop.
+
+The dataset provides information regarding soil, elevation, slope, aspect, and area. Using these environmental details, you will have to determine the specific variety of the rice crop, which is captured in the Rice_Type target column.
+
+Files
+train.csv - the training set
+test.csv - the test set
+sample_submission.csv - a sample submission file in the correct format
+Columns for submission
+Id - definition of example_id
+Rice_Type - Rice crop type
+
+Submission
+Submission File
+For each Id in the test set, you must predict a probability for the Rice_Type variable. The file should contain a header and have the following format:
+
+Id,Rice_Type
+1,2
+2,5
+3,6
+etc.
+
+
+Rules:
+-You may not compete using multiple Kaggle accounts.
+
+-All submitted classification files and final notebooks will be cross-referenced. We will perform automated and manual checks to compare submissions against other participants work.

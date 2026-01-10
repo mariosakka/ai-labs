@@ -1,0 +1,185 @@
+{
+  "modes": {
+    "cv": "fast",
+    "final": "slow"
+  },
+  "run": {
+    "do_cv": true,
+    "do_final": true,
+    "do_xgb": true,
+    "do_cat": true,
+    "do_lgb": true,
+    "do_blend": true
+  },
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv"
+  },
+  "eda": {
+    "show_plots": true,
+    "run_basic_eda": true,
+    "plot_outliers": true,
+    "max_boxplots": 10
+  },
+  "overfit": {
+    "enabled": true,
+    "plot_mean_learning_curves": true,
+    "save_mean_learning_curves_csv": true,
+    "plot_final_learning_curves": true,
+    "final_holdout_frac": 0.05,
+    "final_holdout_seed": 42,
+    "final_use_early_stopping": true
+  },
+  "cv": {
+    "folds": 5,
+    "seeds": [
+      42
+    ]
+  },
+  "final": {
+    "seeds": [
+      42,
+      202,
+      999,
+      1337,
+      2024
+    ]
+  },
+  "predict": {
+    "chunk_size": 200000
+  },
+  "label_shift": {
+    "enabled": true,
+    "max_iter": 200,
+    "tol": 1e-08,
+    "clip": 1e-15
+  },
+  "covariate_shift": {
+    "enabled": true,
+    "folds": 5,
+    "seed": 42,
+    "use_feature_set": "xgb",
+    "clip_min": 0.1,
+    "clip_max": 10.0,
+    "lgb_params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_data_in_leaf": 80,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "verbosity": -1,
+      "force_row_wise": true,
+      "num_threads": -1
+    },
+    "num_boost_round": 3000,
+    "early_stopping_rounds": 150,
+    "plot_hist": true
+  },
+  "xgb": {
+    "common": {
+      "objective": "multi:softprob",
+      "eval_metric": "mlogloss",
+      "lambda": 2.0,
+      "min_child_weight": 1.0,
+      "verbosity": 0,
+      "nthread": -1,
+      "tree_method": "hist"
+    },
+    "fast": {
+      "max_depth": 8,
+      "eta": 0.06,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "num_boost_round": 4000,
+      "early_stopping_rounds": 120
+    },
+    "slow": {
+      "max_depth": 9,
+      "eta": 0.04,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "num_boost_round": 9000,
+      "early_stopping_rounds": 200
+    },
+    "final_rounds_policy": "from_cv",
+    "xgb_final_rounds_fixed": 1200,
+    "final_rounds_scale": 1.1,
+    "final_rounds_min": 200
+  },
+  "cat": {
+    "common": {
+      "loss_function": "MultiClass",
+      "eval_metric": "MultiClass",
+      "task_type": "CPU",
+      "verbose": false,
+      "thread_count": -1,
+      "boosting_type": "Plain",
+      "allow_writing_files": false
+    },
+    "fast": {
+      "iterations": 6000,
+      "learning_rate": 0.07,
+      "depth": 8,
+      "l2_leaf_reg": 4.0,
+      "od_type": "Iter",
+      "od_wait": 200
+    },
+    "slow": {
+      "iterations": 12000,
+      "learning_rate": 0.04,
+      "depth": 9,
+      "l2_leaf_reg": 4.0,
+      "od_type": "Iter",
+      "od_wait": 300
+    },
+    "final_iters_policy": "from_cv",
+    "cat_final_iters_fixed": 4000,
+    "final_iters_scale": 1.1,
+    "final_iters_min": 500
+  },
+  "lgb": {
+    "common": {
+      "objective": "multiclass",
+      "metric": "multi_logloss",
+      "verbosity": -1,
+      "num_threads": -1,
+      "force_row_wise": true
+    },
+    "fast": {
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "max_depth": -1,
+      "min_data_in_leaf": 30,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.85,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "num_boost_round": 6000,
+      "early_stopping_rounds": 150
+    },
+    "slow": {
+      "learning_rate": 0.03,
+      "num_leaves": 255,
+      "max_depth": -1,
+      "min_data_in_leaf": 20,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "num_boost_round": 12000,
+      "early_stopping_rounds": 250
+    },
+    "final_rounds_policy": "from_cv",
+    "lgb_final_rounds_fixed": 2000,
+    "final_rounds_scale": 1.1,
+    "final_rounds_min": 300
+  },
+  "blend": {
+    "weight_step": 0.05
+  }
+}

@@ -1,0 +1,15 @@
+[Run] out_dir=outputs/run_20251222_202709
+[200]	train's auc: 0.907529	valid's auc: 0.784745
+[CovShift] adversarial AUC(train vs test)=0.785350 | best_iter=131
+[Saved] outputs/run_20251222_202709/covshift_stats.csv
+[CovShift] weights: mean=1.0227 std=1.2316 min=0.2000 max=5.0000
+[CV] xgb seed=42 fold=0 best_iter=478
+[CV] xgb seed=42 fold=1 best_iter=523
+[CV] xgb seed=42 fold=2 best_iter=458
+[CV] xgb seed=42 fold=3 best_iter=514
+[CV] xgb seed=42 fold=4 best_iter=410
+[Saved] outputs/run_20251222_202709/xgb_oof_metrics.csv
+[OOF] xgb: logloss=0.366569 acc=0.866997
+[CV] cat seed=42 fold=0 best_iter=2933
+[CV] cat seed=42 fold=1 best_iter=3387
+[CV] cat seed=42 fold=2 best_iter=3519

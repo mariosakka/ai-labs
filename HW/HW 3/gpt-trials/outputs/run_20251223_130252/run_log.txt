@@ -1,0 +1,359 @@
+============================================================
+RUN DIR: outputs/run_20251223_130252
+LOG    : outputs/run_20251223_130252/run_log.txt
+XGB    : 3.1.2
+LGB    : 4.6.0
+CV MODE   : fast  | CV SEEDS: [42]  | folds: 5
+FINAL MODE: slow  | FINAL SEEDS: [42, 202, 999, 1337, 2024]
+CovShift : True
+LabelShift: False
+============================================================
+[Saved] config.json
+
+===== train head | shape=(15120, 56) =====
+ Id  Elevation  Aspect  Slope  Horizontal_Distance_To_Hydrology  Vertical_Distance_To_Hydrology  Horizontal_Distance_To_Roadways  Hillshade_9am  Hillshade_Noon  Hillshade_3pm  Horizontal_Distance_To_Fire_Points  Wilderness_Area1  Wilderness_Area2  Wilderness_Area3  Wilderness_Area4  Soil_Type1  Soil_Type2  Soil_Type3  Soil_Type4  Soil_Type5  Soil_Type6  Soil_Type7  Soil_Type8  Soil_Type9  Soil_Type10  Soil_Type11  Soil_Type12  Soil_Type13  Soil_Type14  Soil_Type15  Soil_Type16  Soil_Type17  Soil_Type18  Soil_Type19  Soil_Type20  Soil_Type21  Soil_Type22  Soil_Type23  Soil_Type24  Soil_Type25  Soil_Type26  Soil_Type27  Soil_Type28  Soil_Type29  Soil_Type30  Soil_Type31  Soil_Type32  Soil_Type33  Soil_Type34  Soil_Type35  Soil_Type36  Soil_Type37  Soil_Type38  Soil_Type39  Soil_Type40  Rice_Type
+  1       2596      51      3                               258                               0                              510            221             232            148                                6279                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+  2       2590      56      2                               212                              -6                              390            220             235            151                                6225                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+  3       2804     139      9                               268                              65                             3180            234             238            135                                6121                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            1            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0          2
+  4       2785     155     18                               242                             118                             3090            238             238            122                                6211                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0          2
+  5       2595      45      2                               153                              -1                              391            220             234            150                                6172                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+  6       2579     132      6                               300                             -15                               67            230             237            140                                6031                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          2
+  7       2606      45      7                               270                               5                              633            222             225            138                                6256                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+  8       2605      49      4                               234                               7                              573            222             230            144                                6228                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+  9       2617      45      9                               240                              56                              666            223             221            133                                6244                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+ 10       2612      59     10                               247                              11                              636            228             219            124                                6230                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0          5
+... (15110 more rows)
+
+===== test head | shape=(565892, 55) =====
+   Id  Elevation  Aspect  Slope  Horizontal_Distance_To_Hydrology  Vertical_Distance_To_Hydrology  Horizontal_Distance_To_Roadways  Hillshade_9am  Hillshade_Noon  Hillshade_3pm  Horizontal_Distance_To_Fire_Points  Wilderness_Area1  Wilderness_Area2  Wilderness_Area3  Wilderness_Area4  Soil_Type1  Soil_Type2  Soil_Type3  Soil_Type4  Soil_Type5  Soil_Type6  Soil_Type7  Soil_Type8  Soil_Type9  Soil_Type10  Soil_Type11  Soil_Type12  Soil_Type13  Soil_Type14  Soil_Type15  Soil_Type16  Soil_Type17  Soil_Type18  Soil_Type19  Soil_Type20  Soil_Type21  Soil_Type22  Soil_Type23  Soil_Type24  Soil_Type25  Soil_Type26  Soil_Type27  Soil_Type28  Soil_Type29  Soil_Type30  Soil_Type31  Soil_Type32  Soil_Type33  Soil_Type34  Soil_Type35  Soil_Type36  Soil_Type37  Soil_Type38  Soil_Type39  Soil_Type40
+15121       2680     354     14                                 0                               0                             2684            196             214            156                                6645                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15122       2683       0     13                                 0                               0                             2654            201             216            152                                6675                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15123       2713      16     15                                 0                               0                             2980            206             208            137                                6344                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15124       2709      24     17                                 0                               0                             2950            208             201            125                                6374                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15125       2706      29     19                                 0                               0                             2920            210             195            115                                6404                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15126       2699      21     18                                30                               3                             2890            206             200            127                                6434                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15127       2699      15     17                                30                               6                             2860            202             202            133                                6464                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15128       2696      10     16                                30                               6                             2830            202             207            140                                6494                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15129       2696      17     13                                30                               6                             2770            208             211            138                                6553                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+15130       2693      14     15                                30                               7                             2741            205             209            138                                6583                 1                 0                 0                 0           0           0           0           0           0           0           0           0           0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            0            1            0            0            0            0            0            0            0            0            0            0            0
+... (565882 more rows)
+
+===== sample_submission head | shape=(565892, 2) =====
+   Id  Rice_Type
+15121          1
+15122          1
+15123          1
+15124          1
+15125          1
+15126          1
+15127          1
+15128          1
+15129          1
+15130          1
+... (565882 more rows)
+
+===== FEATURE GROUPS =====
+Total features: 54
+Continuous    : 10
+Soil one-hot  : 40
+Wild one-hot  : 4
+
+===== MISSING VALUES =====
+train missing: 0
+test missing : 0
+
+Columns constant in BOTH train and test: []
+[Saved CSV] outputs/run_20251223_130252/constant_columns_both.csv
+
+Soil one-hot row sum counts (train):
+1    15120
+
+Soil one-hot row sum counts (test):
+1    565892
+
+Wilderness one-hot row sum counts (train):
+1    15120
+
+Wilderness one-hot row sum counts (test):
+1    565892
+
+===== Class balance (train) | shape=(7, 2) =====
+ Rice_Type  count
+         1   2160
+         2   2160
+         3   2160
+         4   2160
+         5   2160
+         6   2160
+         7   2160
+[Saved CSV] outputs/run_20251223_130252/target_distribution.csv
+
+===== Continuous stats (train) | shape=(10, 9) =====
+                           feature   count        mean         std    min    25%    50%     75%    max
+                         Elevation 15120.0 2749.322553  417.678187 1863.0 2376.0 2752.0 3104.00 3849.0
+                            Aspect 15120.0  156.676653  110.085801    0.0   65.0  126.0  261.00  360.0
+                             Slope 15120.0   16.501587    8.453927    0.0   10.0   15.0   22.00   52.0
+  Horizontal_Distance_To_Hydrology 15120.0  227.195701  210.075296    0.0   67.0  180.0  330.00 1343.0
+    Vertical_Distance_To_Hydrology 15120.0   51.076521   61.239406 -146.0    5.0   32.0   79.00  554.0
+   Horizontal_Distance_To_Roadways 15120.0 1714.023214 1325.066358    0.0  764.0 1316.0 2270.00 6890.0
+                     Hillshade_9am 15120.0  212.704299   30.561287    0.0  196.0  220.0  235.00  254.0
+                    Hillshade_Noon 15120.0  218.965608   22.801966   99.0  207.0  223.0  235.00  254.0
+                     Hillshade_3pm 15120.0  135.091997   45.895189    0.0  106.0  138.0  167.00  248.0
+Horizontal_Distance_To_Fire_Points 15120.0 1511.147288 1099.936493    0.0  730.0 1256.0 1988.25 6993.0
+[Saved CSV] outputs/run_20251223_130252/continuous_stats_train.csv
+[Saved CSV] outputs/run_20251223_130252/correlation_continuous_train.csv
+
+===== Outlier summary (IQR rule) | shape=(10, 8) =====
+                           feature     q1      q3     iqr     lower    upper  outliers_count  outliers_pct
+   Horizontal_Distance_To_Roadways  764.0 2270.00 1506.00 -1495.000 4529.000             830      0.054894
+Horizontal_Distance_To_Fire_Points  730.0 1988.25 1258.25 -1157.375 3875.625             645      0.042659
+    Vertical_Distance_To_Hydrology    5.0   79.00   74.00  -106.000  190.000             586      0.038757
+  Horizontal_Distance_To_Hydrology   67.0  330.00  263.00  -327.500  724.500             512      0.033862
+                     Hillshade_9am  196.0  235.00   39.00   137.500  293.500             408      0.026984
+                    Hillshade_Noon  207.0  235.00   28.00   165.000  277.000             393      0.025992
+                     Hillshade_3pm  106.0  167.00   61.00    14.500  258.500             124      0.008201
+                             Slope   10.0   22.00   12.00    -8.000   40.000              57      0.003770
+                            Aspect   65.0  261.00  196.00  -229.000  555.000               0      0.000000
+                         Elevation 2376.0 3104.00  728.00  1284.000 4196.000               0      0.000000
+[Saved CSV] outputs/run_20251223_130252/outlier_summary_iqr.csv
+
+===== FEATURE COUNT AFTER FE =====
+XGB     : 62
+CAT/LGB : 20
+CAT/LGB categorical cols: ['Wilderness_Area_Index', 'Soil_Type_Index']
+[CovShift] fold=1 AUC=0.791771 best_iter=281
+[CovShift] fold=2 AUC=0.792755 best_iter=426
+[CovShift] fold=3 AUC=0.793254 best_iter=209
+[CovShift] fold=4 AUC=0.789247 best_iter=207
+[CovShift] fold=5 AUC=0.794502 best_iter=164
+[CovShift] OOF AUC (train vs test) = 0.792306
+[Saved CSV] outputs/run_20251223_130252/covariate_shift_weights_summary.csv
+[Saved CSV] outputs/run_20251223_130252/covariate_shift_weights_train.csv
+[CovShift] enabled -> training uses non-uniform sample weights
+[XGB CV | mode=fast | seed=42 | fold=1] acc=0.85847 logloss=0.36215 best_iter=316
+[XGB CV | mode=fast | seed=42 | fold=2] acc=0.87103 logloss=0.34530 best_iter=317
+[XGB CV | mode=fast | seed=42 | fold=3] acc=0.86541 logloss=0.36561 best_iter=349
+[XGB CV | mode=fast | seed=42 | fold=4] acc=0.86739 logloss=0.37251 best_iter=302
+[XGB CV | mode=fast | seed=42 | fold=5] acc=0.86045 logloss=0.38745 best_iter=273
+[Saved CSV] outputs/run_20251223_130252/xgb_cv_folds.csv
+[Saved CSV] outputs/run_20251223_130252/xgb_overfit_diagnostics.csv
+[Saved CSV] outputs/run_20251223_130252/xgb_overfit_diagnostics_aggregate.csv
+[Saved CSV] outputs/run_20251223_130252/xgb_learning_curves_mean.csv
+
+===== xgb OOF summary | shape=(1, 9) =====
+model  accuracy  logloss  precision_macro  recall_macro  f1_macro  precision_weighted  recall_weighted  f1_weighted
+  xgb   0.86455 0.366603         0.862639       0.86455  0.863319            0.862639          0.86455     0.863319
+[Saved CSV] outputs/run_20251223_130252/xgb_metrics_summary.csv
+[Saved CSV] outputs/run_20251223_130252/xgb_classification_report.csv
+[Saved CSV] outputs/run_20251223_130252/xgb_confusion_matrix_raw.csv
+[Saved CSV] outputs/run_20251223_130252/xgb_confusion_matrix_norm.csv
+[CAT CV | mode=fast | seed=42 | fold=1] acc=0.85516 logloss=0.38718 best_iter=1243
+[CAT CV | mode=fast | seed=42 | fold=2] acc=0.86276 logloss=0.37592 best_iter=1417
+[CAT CV | mode=fast | seed=42 | fold=3] acc=0.85218 logloss=0.39773 best_iter=1283
+[CAT CV | mode=fast | seed=42 | fold=4] acc=0.85979 logloss=0.39813 best_iter=1273
+[CAT CV | mode=fast | seed=42 | fold=5] acc=0.84292 logloss=0.42940 best_iter=884
+[Saved CSV] outputs/run_20251223_130252/cat_cv_folds.csv
+[Saved CSV] outputs/run_20251223_130252/cat_overfit_diagnostics.csv
+[Saved CSV] outputs/run_20251223_130252/cat_overfit_diagnostics_aggregate.csv
+[Saved CSV] outputs/run_20251223_130252/cat_learning_curves_mean.csv
+
+===== cat OOF summary | shape=(1, 9) =====
+model  accuracy  logloss  precision_macro  recall_macro  f1_macro  precision_weighted  recall_weighted  f1_weighted
+  cat  0.854563 0.397673         0.852923      0.854563  0.853548            0.852923         0.854563     0.853548
+[Saved CSV] outputs/run_20251223_130252/cat_metrics_summary.csv
+[Saved CSV] outputs/run_20251223_130252/cat_classification_report.csv
+[Saved CSV] outputs/run_20251223_130252/cat_confusion_matrix_raw.csv
+[Saved CSV] outputs/run_20251223_130252/cat_confusion_matrix_norm.csv
+[200]	train's multi_logloss: 0.0355897	valid's multi_logloss: 0.502016
+[LGB CV | mode=fast | seed=42 | fold=1] acc=0.85946 logloss=0.37600 best_iter=133
+[200]	train's multi_logloss: 0.0368871	valid's multi_logloss: 0.478792
+[LGB CV | mode=fast | seed=42 | fold=2] acc=0.86210 logloss=0.37110 best_iter=117
+[200]	train's multi_logloss: 0.0362136	valid's multi_logloss: 0.484589
+[LGB CV | mode=fast | seed=42 | fold=3] acc=0.85516 logloss=0.37270 best_iter=156
+[200]	train's multi_logloss: 0.0360301	valid's multi_logloss: 0.492273
+[LGB CV | mode=fast | seed=42 | fold=4] acc=0.86343 logloss=0.37547 best_iter=156
+[200]	train's multi_logloss: 0.0353008	valid's multi_logloss: 0.547505
+[LGB CV | mode=fast | seed=42 | fold=5] acc=0.85549 logloss=0.39363 best_iter=126
+[Saved CSV] outputs/run_20251223_130252/lgb_cv_folds.csv
+[Saved CSV] outputs/run_20251223_130252/lgb_overfit_diagnostics.csv
+[Saved CSV] outputs/run_20251223_130252/lgb_overfit_diagnostics_aggregate.csv
+[Saved CSV] outputs/run_20251223_130252/lgb_learning_curves_mean.csv
+
+===== lgb OOF summary | shape=(1, 9) =====
+model  accuracy  logloss  precision_macro  recall_macro  f1_macro  precision_weighted  recall_weighted  f1_weighted
+  lgb  0.859127  0.37778         0.857297      0.859127  0.857992            0.857297         0.859127     0.857992
+[Saved CSV] outputs/run_20251223_130252/lgb_metrics_summary.csv
+[Saved CSV] outputs/run_20251223_130252/lgb_classification_report.csv
+[Saved CSV] outputs/run_20251223_130252/lgb_confusion_matrix_raw.csv
+[Saved CSV] outputs/run_20251223_130252/lgb_confusion_matrix_norm.csv
+
+===== OOF Summary (All Models) | shape=(3, 9) =====
+model  accuracy  logloss  precision_macro  recall_macro  f1_macro  precision_weighted  recall_weighted  f1_weighted
+  xgb  0.864550 0.366603         0.862639      0.864550  0.863319            0.862639         0.864550     0.863319
+  cat  0.854563 0.397673         0.852923      0.854563  0.853548            0.852923         0.854563     0.853548
+  lgb  0.859127 0.377780         0.857297      0.859127  0.857992            0.857297         0.859127     0.857992
+[Saved CSV] outputs/run_20251223_130252/metrics_summary_all_models.csv
+
+[XGB FINAL] mode=slow | rounds=347 | policy=from_fast_cv
+[Saved CSV] outputs/run_20251223_130252/xgb_final_learning_curves_mean.csv
+[XGB FINAL | seed=42] done
+[XGB FINAL | seed=202] done
+[XGB FINAL | seed=999] done
+[XGB FINAL | seed=1337] done
+[XGB FINAL | seed=2024] done
+
+[CAT FINAL] mode=slow | iters=1400 | policy=from_fast_cv
+[Saved CSV] outputs/run_20251223_130252/cat_final_learning_curves_mean.csv
+[CAT FINAL | seed=42] done
+[CAT FINAL | seed=202] done
+[CAT FINAL | seed=999] done
+[CAT FINAL | seed=1337] done
+[CAT FINAL | seed=2024] done
+
+[LGB FINAL] mode=slow | rounds=300 | policy=from_fast_cv
+[200]	train's multi_logloss: 0.0550059	valid's multi_logloss: 0.509743
+[400]	train's multi_logloss: 0.0163622	valid's multi_logloss: 0.555448
+[200]	train's multi_logloss: 0.0551202	valid's multi_logloss: 0.514379
+[400]	train's multi_logloss: 0.016402	valid's multi_logloss: 0.559076
+[200]	train's multi_logloss: 0.0546805	valid's multi_logloss: 0.534243
+[400]	train's multi_logloss: 0.0163709	valid's multi_logloss: 0.576313
+[200]	train's multi_logloss: 0.0550604	valid's multi_logloss: 0.525807
+[400]	train's multi_logloss: 0.0164594	valid's multi_logloss: 0.571607
+[200]	train's multi_logloss: 0.0550478	valid's multi_logloss: 0.518562
+[400]	train's multi_logloss: 0.0163647	valid's multi_logloss: 0.563428
+[Saved CSV] outputs/run_20251223_130252/lgb_final_learning_curves_mean.csv
+[LGB FINAL | seed=42] done
+[LGB FINAL | seed=202] done
+[LGB FINAL | seed=999] done
+[LGB FINAL | seed=1337] done
+[LGB FINAL | seed=2024] done
+[Saved SUB] outputs/run_20251223_130252/submission_xgb.csv
+
+===== Preview: submission_xgb.csv | shape=(10, 2) =====
+   Id  Rice_Type
+15121          2
+15122          2
+15123          1
+15124          1
+15125          1
+15126          1
+15127          1
+15128          1
+15129          1
+15130          2
+
+===== Predicted class distribution: xgb | shape=(7, 2) =====
+ Rice_Type      pct
+         1 0.373241
+         2 0.413945
+         3 0.063795
+         4 0.003997
+         5 0.049638
+         6 0.043729
+         7 0.051655
+[Saved CSV] outputs/run_20251223_130252/pred_distribution_xgb.csv
+[Saved SUB] outputs/run_20251223_130252/submission_cat.csv
+
+===== Preview: submission_cat.csv | shape=(10, 2) =====
+   Id  Rice_Type
+15121          2
+15122          1
+15123          1
+15124          1
+15125          1
+15126          1
+15127          1
+15128          1
+15129          1
+15130          1
+
+===== Predicted class distribution: cat | shape=(7, 2) =====
+ Rice_Type      pct
+         1 0.371889
+         2 0.418285
+         3 0.064046
+         4 0.004969
+         5 0.047050
+         6 0.042020
+         7 0.051741
+[Saved CSV] outputs/run_20251223_130252/pred_distribution_cat.csv
+[Saved SUB] outputs/run_20251223_130252/submission_lgb.csv
+
+===== Preview: submission_lgb.csv | shape=(10, 2) =====
+   Id  Rice_Type
+15121          2
+15122          2
+15123          1
+15124          1
+15125          1
+15126          1
+15127          1
+15128          1
+15129          1
+15130          2
+
+===== Predicted class distribution: lgb | shape=(7, 2) =====
+ Rice_Type      pct
+         1 0.373448
+         2 0.415889
+         3 0.064974
+         4 0.003790
+         5 0.048386
+         6 0.041934
+         7 0.051581
+[Saved CSV] outputs/run_20251223_130252/pred_distribution_lgb.csv
+[Saved SUB] outputs/run_20251223_130252/submission_blend_xgb_cat_50.csv
+
+===== Preview: submission_blend_xgb_cat_50.csv | shape=(10, 2) =====
+   Id  Rice_Type
+15121          2
+15122          2
+15123          1
+15124          1
+15125          1
+15126          1
+15127          1
+15128          1
+15129          1
+15130          1
+
+===== Predicted class distribution: blend_xgb_cat_50 | shape=(7, 2) =====
+ Rice_Type      pct
+         1 0.373188
+         2 0.417592
+         3 0.063954
+         4 0.004262
+         5 0.047156
+         6 0.042945
+         7 0.050904
+[Saved CSV] outputs/run_20251223_130252/pred_distribution_blend_xgb_cat_50.csv
+[Saved SUB] outputs/run_20251223_130252/submission_blend3_equal.csv
+
+===== Preview: submission_blend3_equal.csv | shape=(10, 2) =====
+   Id  Rice_Type
+15121          2
+15122          2
+15123          1
+15124          1
+15125          1
+15126          1
+15127          1
+15128          1
+15129          1
+15130          2
+
+===== Predicted class distribution: blend3_equal | shape=(7, 2) =====
+ Rice_Type      pct
+         1 0.373757
+         2 0.417378
+         3 0.064463
+         4 0.003971
+         5 0.047030
+         6 0.042439
+         7 0.050962
+[Saved CSV] outputs/run_20251223_130252/pred_distribution_blend3_equal.csv
+[Saved CSV] outputs/run_20251223_130252/manifest.csv
+
+DONE.
+Run folder: outputs/run_20251223_130252
+Submissions created: ['submission_xgb.csv', 'submission_cat.csv', 'submission_lgb.csv', 'submission_blend_xgb_cat_50.csv', 'submission_blend3_equal.csv']

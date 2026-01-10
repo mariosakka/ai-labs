@@ -100,7 +100,7 @@ CFG = {
     # We then approximate importance weights: w(x) ~ p_test(x) / p_train(x)
     # using: w(x) ≈ (p(domain=1|x) / p(domain=0|x)) * (n_train / n_test)
     "covariate_shift": {
-        "enabled": False,          # <-- switch: compare with/without
+        "enabled": True,          # <-- switch: compare with/without
         "folds": 5,                # cross-fit domain model for stability
         "seed": 42,
         "use_feature_set": "xgb",  # "xgb" (one-hots) or "catlgb" (indices)
