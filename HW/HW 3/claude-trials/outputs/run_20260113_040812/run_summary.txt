@@ -1,0 +1,18 @@
+============================================================
+RUN SUMMARY
+============================================================
+
+run_timestamp            : 20260113_040812
+train_samples            : 15120
+test_samples             : 565892
+n_features               : 17
+n_categorical            : 2
+cv_folds                 : 5
+cv_seeds                 : 3
+final_seeds              : 7
+oof_accuracy             : 0.8364417989417989
+oof_logloss              : 0.41845325702136543
+median_cv_iterations     : 5000
+final_iterations         : 2000
+
+============================================================

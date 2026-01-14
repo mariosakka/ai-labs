@@ -1,0 +1,123 @@
+{
+  "random_state": 42,
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv"
+  },
+  "cv": {
+    "n_folds": 5,
+    "n_seeds": 3,
+    "strategy": "stratified",
+    "description": "Cross-validation: 5 folds \u00d7 3 seeds = 15 models"
+  },
+  "final": {
+    "n_seeds": 5,
+    "iterations_scale": 1.1,
+    "iterations_min": 500,
+    "iterations_max": 3000,
+    "description": "Final training: 5 seeds on full data"
+  },
+  "features": {
+    "create_3d_hydrology_distance": true,
+    "create_hillshade_features": true,
+    "create_aspect_circular": true,
+    "create_log_distances": true,
+    "create_elevation_zones": false,
+    "create_slope_categories": false,
+    "elevation_bins": 5,
+    "slope_bins": [
+      0,
+      5,
+      15,
+      25,
+      100
+    ],
+    "description": "Feature engineering with domain features"
+  },
+  "domain_adaptation": {
+    "enabled": true,
+    "method": "mean_std",
+    "cols": [
+      "Elevation",
+      "Horizontal_Distance_To_Fire_Points",
+      "Horizontal_Distance_To_Roadways"
+    ],
+    "clip_quantiles": [
+      0.001,
+      0.999
+    ],
+    "verbose": true,
+    "_comments": "Matches train statistics to test distribution for shifted features"
+  },
+  "covariate_shift": {
+    "enabled": true,
+    "clip_min": 0.3,
+    "clip_max": 3.0,
+    "num_boost_round": 2500,
+    "early_stopping_rounds": 150,
+    "lgb_params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "verbosity": -1,
+      "num_threads": -1,
+      "force_row_wise": true
+    },
+    "_comments": "Adversarial validation to compute importance weights"
+  },
+  "lgb_params": {
+    "objective": "multiclass",
+    "num_class": 7,
+    "metric": "multi_logloss",
+    "boosting_type": "gbdt",
+    "learning_rate": 0.05,
+    "num_boost_round": 6000,
+    "early_stopping_rounds": 150,
+    "num_leaves": 127,
+    "max_depth": -1,
+    "min_child_samples": 30,
+    "min_child_weight": 0.001,
+    "lambda_l2": 2.0,
+    "lambda_l1": 0.0,
+    "feature_fraction": 0.85,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "verbosity": -1,
+    "force_row_wise": true,
+    "n_jobs": -1,
+    "_comments": {
+      "philosophy": "GPT v5.3 approach: domain adaptation + covariate shift + moderate regularization",
+      "num_leaves": "127 (similar to GPT's fast mode)",
+      "learning_rate": "0.05 (GPT's fast mode)",
+      "regularization": "L2=2.0 (GPT's level)",
+      "domain_handling": "Domain adaptation + importance weighting instead of over-regularization"
+    }
+  },
+  "plots": {
+    "save_learning_curves": true,
+    "save_confusion_matrix": true,
+    "save_feature_importance": true,
+    "feature_importance_top_n": 25,
+    "dpi": 150,
+    "description": "Auto-save all diagnostic plots to output directory"
+  },
+  "_metadata": {
+    "version": "2.0_domain_adaptation",
+    "author": "Claude Code",
+    "date": "2026-01-13",
+    "description": "Domain adaptation approach inspired by GPT v5.3",
+    "strategy": "Address distribution shift with domain adaptation + covariate shift weighting",
+    "key_differences": {
+      "vs_baseline": "Added domain adaptation and covariate shift handling",
+      "vs_anti_overfit": "Uses larger models with domain adaptation instead of extreme regularization",
+      "philosophy": "Distribution shift requires adaptation, not just regularization"
+    }
+  }
+}

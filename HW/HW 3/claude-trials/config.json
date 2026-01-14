@@ -1,0 +1,94 @@
+{
+  "random_state": 42,
+
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv"
+  },
+
+  "cv": {
+    "n_folds": 5,
+    "n_seeds": 3,
+    "strategy": "stratified",
+    "description": "Cross-validation: 5 folds × 3 seeds = 15 models"
+  },
+
+  "final": {
+    "n_seeds": 5,
+    "iterations_scale": 1.1,
+    "iterations_min": 500,
+    "iterations_max": 3000,
+    "description": "Final training: 5 seeds on full data, median CV iter × 1.1"
+  },
+
+  "features": {
+    "create_3d_hydrology_distance": true,
+    "create_hillshade_features": true,
+    "create_aspect_circular": true,
+    "create_log_distances": true,
+    "create_elevation_zones": true,
+    "create_slope_categories": true,
+    "elevation_bins": 5,
+    "slope_bins": [0, 5, 15, 25, 100],
+    "description": "Feature engineering: dimensionality reduction + domain features"
+  },
+
+  "lgb_params": {
+    "objective": "multiclass",
+    "num_class": 7,
+    "metric": "multi_logloss",
+    "boosting_type": "gbdt",
+
+    "learning_rate": 0.02,
+    "num_boost_round": 5000,
+    "early_stopping_rounds": 250,
+
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "min_child_weight": 0.01,
+
+    "lambda_l2": 5.0,
+    "lambda_l1": 0.5,
+
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+
+    "verbosity": -1,
+    "force_row_wise": true,
+    "n_jobs": -1,
+
+    "_comments": {
+      "philosophy": "Small trees + strong regularization for better generalization",
+      "num_leaves": "31 leaves (8x smaller than GPT/Gemini's 255)",
+      "learning_rate": "0.02 (slower, more conservative)",
+      "regularization": "L2=5.0 + L1=0.5 (stronger than GPT/Gemini's L2=3.0)",
+      "subsampling": "80% feature + 80% data subsampling for variance reduction"
+    }
+  },
+
+  "plots": {
+    "save_learning_curves": true,
+    "save_confusion_matrix": true,
+    "save_feature_importance": true,
+    "feature_importance_top_n": 25,
+    "dpi": 150,
+    "description": "Auto-save all diagnostic plots to output directory"
+  },
+
+  "_metadata": {
+    "version": "1.0_refactored",
+    "author": "Claude Code",
+    "date": "2026-01-13",
+    "description": "Refactored config with cleaner structure and better documentation",
+    "differences_from_gpt_gemini": {
+      "tree_size": "31 leaves vs 255 (8x smaller)",
+      "regularization": "L2=5.0 vs L2=3.0 (stronger)",
+      "domain_adaptation": "None (vs GPT's mean+std matching)",
+      "data_corruption": "None (vs Gemini's noise injection)",
+      "philosophy": "Simplicity + regularization > complexity"
+    }
+  }
+}

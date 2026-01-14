@@ -1,0 +1,97 @@
+{
+  "random_state": 42,
+
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv"
+  },
+
+  "cv": {
+    "n_folds": 5,
+    "n_seeds": 3,
+    "strategy": "stratified",
+    "description": "Cross-validation: 5 folds × 3 seeds = 15 models (seeds: 42, 1051, 2045)"
+  },
+
+  "final": {
+    "n_seeds": 7,
+    "iterations_scale": 1.0,
+    "iterations_min": 300,
+    "iterations_max": 2000,
+    "description": "Final training: 7 diverse seeds (42, 1051, 2045, 5045, 10049, 20053, 30053)"
+  },
+
+  "features": {
+    "create_3d_hydrology_distance": true,
+    "create_hillshade_features": true,
+    "create_aspect_circular": true,
+    "create_log_distances": false,
+    "create_elevation_zones": false,
+    "create_slope_categories": false,
+    "elevation_bins": 5,
+    "slope_bins": [0, 5, 15, 25, 100],
+    "description": "REDUCED features - removed binned features that might overfit"
+  },
+
+  "lgb_params": {
+    "objective": "multiclass",
+    "num_class": 7,
+    "metric": "multi_logloss",
+    "boosting_type": "gbdt",
+
+    "learning_rate": 0.01,
+    "num_boost_round": 5000,
+    "early_stopping_rounds": 150,
+
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_child_samples": 200,
+    "min_child_weight": 1.0,
+
+    "lambda_l2": 20.0,
+    "lambda_l1": 2.0,
+
+    "feature_fraction": 0.6,
+    "bagging_fraction": 0.6,
+    "bagging_freq": 1,
+
+    "verbosity": -1,
+    "force_row_wise": true,
+    "n_jobs": -1,
+
+    "_comments": {
+      "philosophy": "EXTREME anti-overfitting: tiny trees + massive regularization + diverse seeds",
+      "changes_from_baseline": {
+        "num_leaves": "15 (was 31) - MUCH simpler trees",
+        "max_depth": "4 (was 6) - shallower trees",
+        "learning_rate": "0.01 (was 0.02) - slower learning",
+        "min_child_samples": "200 (was 50) - 4x more data per leaf required",
+        "min_child_weight": "1.0 (was 0.01) - 100x stronger minimum",
+        "lambda_l2": "20.0 (was 5.0) - 4x stronger L2 regularization",
+        "lambda_l1": "2.0 (was 0.5) - 4x stronger L1 regularization",
+        "subsampling": "0.6 (was 0.8) - more aggressive variance reduction",
+        "seed_diversity": "7 seeds with prime gaps (42→30053) instead of 5 seeds with 100 gaps"
+      },
+      "why": "11% CV-to-Kaggle gap requires extreme measures + diverse ensemble"
+    }
+  },
+
+  "plots": {
+    "save_learning_curves": true,
+    "save_confusion_matrix": true,
+    "save_feature_importance": true,
+    "feature_importance_top_n": 25,
+    "dpi": 150,
+    "description": "Auto-save all diagnostic plots to output directory"
+  },
+
+  "_metadata": {
+    "version": "1.2_anti_overfit_diverse_seeds",
+    "author": "Claude Code",
+    "date": "2026-01-13",
+    "description": "EXTREME anti-overfitting config to close CV-to-Kaggle gap",
+    "target": "Reduce 11% gap (0.86→0.751) by reducing model complexity + diverse seed ensemble",
+    "seed_strategy": "Prime gaps (1009, 2003, 5003, 10007, 20011, 30011) for maximum independence"
+  }
+}

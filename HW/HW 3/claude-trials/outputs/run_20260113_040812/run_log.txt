@@ -1,0 +1,169 @@
+
+============================================================
+ROBUST RICE TYPE CLASSIFIER
+============================================================
+
+Loaded configuration from: config_anti_overfit.json
+Output directory: outputs/run_20260113_040812
+Log file: outputs/run_20260113_040812/run_log.txt
+Configuration saved to: outputs/run_20260113_040812/config_used.json
+
+Loading data...
+Train shape: (15120, 56)
+Test shape: (565892, 55)
+Classes: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7)]
+
+Creating features...
+Features: 17 (2 categorical)
+
+LightGBM Parameters:
+  objective: multiclass
+  num_class: 7
+  metric: multi_logloss
+  boosting_type: gbdt
+  learning_rate: 0.01
+  num_leaves: 15
+  max_depth: 4
+  min_child_samples: 200
+  min_child_weight: 1.0
+  lambda_l2: 20.0
+  lambda_l1: 2.0
+  feature_fraction: 0.6
+  bagging_fraction: 0.6
+  bagging_freq: 1
+  verbosity: -1
+  force_row_wise: True
+  n_jobs: -1
+  _comments: {'philosophy': 'EXTREME anti-overfitting: tiny trees + massive regularization + diverse seeds', 'changes_from_baseline': {'num_leaves': '15 (was 31) - MUCH simpler trees', 'max_depth': '4 (was 6) - shallower trees', 'learning_rate': '0.01 (was 0.02) - slower learning', 'min_child_samples': '200 (was 50) - 4x more data per leaf required', 'min_child_weight': '1.0 (was 0.01) - 100x stronger minimum', 'lambda_l2': '20.0 (was 5.0) - 4x stronger L2 regularization', 'lambda_l1': '2.0 (was 0.5) - 4x stronger L1 regularization', 'subsampling': '0.6 (was 0.8) - more aggressive variance reduction', 'seed_diversity': '7 seeds with prime gaps (42→30053) instead of 5 seeds with 100 gaps'}, 'why': '11% CV-to-Kaggle gap requires extreme measures + diverse ensemble'}
+  seed: 42
+
+============================================================
+Starting 3-seed 5-fold Cross-Validation
+Total: 15 folds
+============================================================
+
+
+--- Seed 1/3 (seed=42) ---
+  Fold 1/5: iter=4998 | acc=0.8337 | loss=0.4201 | gap=+0.1847
+  Fold 2/5: iter=5000 | acc=0.8456 | loss=0.4023 | gap=+0.1637
+  Fold 3/5: iter=4999 | acc=0.8399 | loss=0.4223 | gap=+0.1870
+  Fold 4/5: iter=5000 | acc=0.8323 | loss=0.4351 | gap=+0.2030
+  Fold 5/5: iter=5000 | acc=0.8307 | loss=0.4392 | gap=+0.2069
+
+--- Seed 2/3 (seed=1051) ---
+  Fold 1/5: iter=5000 | acc=0.8376 | loss=0.4199 | gap=+0.1853
+  Fold 2/5: iter=4996 | acc=0.8347 | loss=0.4286 | gap=+0.1954
+  Fold 3/5: iter=5000 | acc=0.8406 | loss=0.4099 | gap=+0.1722
+  Fold 4/5: iter=5000 | acc=0.8356 | loss=0.4243 | gap=+0.1901
+  Fold 5/5: iter=4996 | acc=0.8271 | loss=0.4391 | gap=+0.2064
+
+--- Seed 3/3 (seed=2045) ---
+  Fold 1/5: iter=5000 | acc=0.8426 | loss=0.4098 | gap=+0.1733
+  Fold 2/5: iter=4999 | acc=0.8294 | loss=0.4390 | gap=+0.2072
+  Fold 3/5: iter=5000 | acc=0.8304 | loss=0.4333 | gap=+0.2000
+  Fold 4/5: iter=4999 | acc=0.8287 | loss=0.4348 | gap=+0.2023
+  Fold 5/5: iter=5000 | acc=0.8396 | loss=0.4104 | gap=+0.1733
+
+============================================================
+OUT-OF-FOLD RESULTS
+Accuracy: 0.8364
+Log Loss: 0.418453
+============================================================
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0     0.7482    0.7250    0.7364      2160
+           1     0.7387    0.6519    0.6926      2160
+           2     0.8123    0.7792    0.7954      2160
+           3     0.9331    0.9681    0.9502      2160
+           4     0.8708    0.9361    0.9023      2160
+           5     0.8027    0.8384    0.8202      2160
+           6     0.9265    0.9565    0.9412      2160
+
+    accuracy                         0.8364     15120
+   macro avg     0.8332    0.8364    0.8340     15120
+weighted avg     0.8332    0.8364    0.8340     15120
+
+
+Generating diagnostic plots...
+
+Top 10 Features:
+  Elevation                               :   463959.2
+  Soil_Index                              :   361754.7
+  Wilderness_Index                        :    89575.1
+  Horizontal_Distance_To_Roadways         :    85624.6
+  Horizontal_Distance_To_Fire_Points      :    68071.0
+  Distance_To_Hydrology_3D                :    43643.2
+  Hillshade_9am                           :    36029.6
+  Aspect_Cos                              :    35710.9
+  Horizontal_Distance_To_Hydrology        :    32921.4
+  Vertical_Distance_To_Hydrology          :    31157.2
+
+Final training iterations: 2000 (median CV: 5000)
+
+============================================================
+Training Final Models on Full Data
+Seeds: 7 | Iterations: 2000
+============================================================
+
+Training final model 1/7 (seed=42)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 1/7
+Training final model 2/7 (seed=1051)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 2/7
+Training final model 3/7 (seed=2045)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 3/7
+Training final model 4/7 (seed=5045)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 4/7
+Training final model 5/7 (seed=10049)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 5/7
+Training final model 6/7 (seed=20053)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 6/7
+Training final model 7/7 (seed=30053)...
+/home/mmswflow/miniconda3/envs/ai_labs_env/lib/python3.12/site-packages/lightgbm/callback.py:347: UserWarning: Only training set found, disabling early stopping.
+  _log_warning("Only training set found, disabling early stopping.")
+  Completed: 7/7
+
+============================================================
+Submission saved: outputs/run_20260113_040812/submission.csv
+============================================================
+
+Predicted class distribution:
+  Class 1: 208925 (36.92%)
+  Class 2: 209244 (36.98%)
+  Class 3:  35409 ( 6.26%)
+  Class 4:   2904 ( 0.51%)
+  Class 5:  44546 ( 7.87%)
+  Class 6:  28030 ( 4.95%)
+  Class 7:  36834 ( 6.51%)
+
+All outputs saved to: outputs/run_20260113_040812
+  - run_log.txt (console output)
+  - config_used.json (configuration)
+  - oof_metrics.csv (CV metrics)
+  - oof_predictions.csv (OOF predictions)
+  - cv_fold_metrics.csv (per-fold stats)
+  - feature_importance.csv (feature rankings)
+  - feature_list.csv (all features)
+  - classification_report.txt (detailed metrics)
+  - learning_curves.png (overfitting check)
+  - confusion_matrix.png (error analysis)
+  - feature_importance.png (top features)
+  - test_predictions_proba.csv (test probabilities)
+  - prediction_distribution.csv (class distribution)
+  - submission.csv (final submission)
+  - run_summary.txt (overall summary)
+
+Done!

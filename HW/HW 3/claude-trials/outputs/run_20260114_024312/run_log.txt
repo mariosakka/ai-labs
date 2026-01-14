@@ -1,0 +1,86 @@
+
+============================================================
+CATBOOST RICE CLASSIFIER WITH COVARIATE SHIFT
+============================================================
+
+Config: catboost_config.json
+Output: outputs/run_20260114_024312
+
+Loading data...
+Train: (15120, 56)
+Test: (565892, 55)
+Classes: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7)]
+
+Creating features...
+Features: 20 (2 categorical)
+
+[Covariate Shift] Computing importance weights...
+  Using 200,000 / 565,892 test samples
+  Adversarial AUC: 0.7830 (iter=65)
+  AUC > 0.5 means distribution shift (higher = more shift)
+  Weights: mean=0.083, std=0.059, min=0.050, max=0.455
+
+============================================================
+CatBoost 1-seed 5-fold Cross-Validation
+Total: 5 folds
+============================================================
+
+
+--- Seed 1/1 (seed=42) ---
+  Fold 1/5: iter=2729 | acc=0.8704 | loss=0.3499 | gap=+0.3001
+  Fold 2/5: iter=2811 | acc=0.8710 | loss=0.3442 | gap=+0.2957
+  Fold 3/5: iter=2570 | acc=0.8661 | loss=0.3631 | gap=+0.3069
+  Fold 4/5: iter=2688 | acc=0.8667 | loss=0.3629 | gap=+0.3117
+  Fold 5/5: iter=2339 | acc=0.8588 | loss=0.3730 | gap=+0.3147
+[Saved] outputs/run_20260114_024312/cv_fold_metrics.csv
+
+============================================================
+OUT-OF-FOLD RESULTS
+Accuracy: 0.8666
+Log Loss: 0.358625
+============================================================
+
+              precision    recall  f1-score   support
+
+           0       0.78      0.76      0.77      2160
+           1       0.78      0.72      0.75      2160
+           2       0.86      0.83      0.85      2160
+           3       0.94      0.98      0.96      2160
+           4       0.90      0.94      0.92      2160
+           5       0.85      0.88      0.86      2160
+           6       0.94      0.96      0.95      2160
+
+    accuracy                           0.87     15120
+   macro avg       0.86      0.87      0.87     15120
+weighted avg       0.86      0.87      0.87     15120
+
+
+============================================================
+Training Final CatBoost Models
+Seeds: 5 | Iterations: 4000
+============================================================
+
+  Completed: 1/5
+  Completed: 2/5
+  Completed: 3/5
+  Completed: 4/5
+  Completed: 5/5
+
+============================================================
+Creating Submission
+============================================================
+
+[Saved] outputs/run_20260114_024312/submission.csv
+
+Predicted class distribution:
+  Class 1: 210276 (37.16%)
+  Class 2: 235941 (41.69%)
+  Class 3:  36118 ( 6.38%)
+  Class 4:   2222 ( 0.39%)
+  Class 5:  27776 ( 4.91%)
+  Class 6:  23632 ( 4.18%)
+  Class 7:  29927 ( 5.29%)
+
+============================================================
+Done! All outputs saved to: outputs/run_20260114_024312
+============================================================
