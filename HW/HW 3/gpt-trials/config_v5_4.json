@@ -1,0 +1,151 @@
+{
+  "run": {
+    "do_cv": true,
+    "do_final": true
+  },
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv",
+    "out_dir_base": "outputs"
+  },
+  "plots": {
+    "dpi": 150,
+    "fi_topn": 30
+  },
+  "predict": {
+    "chunk_size": 250000,
+    "save_cv_submission": true,
+    "save_final_submission": true,
+    "save_blend_submission": true,
+    "blend_weight_final": 0.5
+  },
+  "cv": {
+    "strategy": "stratified",
+    "folds": 5,
+    "seeds": [
+      42,
+      202,
+      777,
+      999,
+      2024
+    ],
+    "predict_test": true,
+    "n_spatial_clusters": 20,
+    "spatial_group_seed": 42,
+    "spatial_group_cols": [
+      "Elevation",
+      "Slope",
+      "Horizontal_Distance_To_Roadways",
+      "Horizontal_Distance_To_Fire_Points",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm"
+    ],
+    "spatial_group_exclude_cols": [
+      "Soil_Type_Index",
+      "Wilderness_Area_Index"
+    ]
+  },
+  "domain_adaptation": {
+    "enabled": true,
+    "method": "mean_std",
+    "cols": [
+      "Elevation"
+    ],
+    "clip_quantiles": [
+      0.001,
+      0.999
+    ],
+    "verbose": true
+  },
+  "covshift": {
+    "enabled": true,
+    "seed": 777,
+    "sampling": "balanced",
+    "max_train_rows": null,
+    "max_test_rows": null,
+    "val_frac": 0.2,
+    "clip_min": 0.25,
+    "clip_max": 4.0,
+    "renormalize_after_clip": true,
+    "plot_hist": true,
+    "plot_feature_importance": true,
+    "fi_topn": 30,
+    "disable_if_adv_auc_above": null,
+    "disable_action": "warn_only",
+    "lgb_params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "verbosity": -1,
+      "num_threads": -1,
+      "force_row_wise": true
+    },
+    "num_boost_round": 2500,
+    "early_stopping_rounds": 150,
+    "log_every": 200
+  },
+  "label_shift": {
+    "enabled": false,
+    "max_iter": 200,
+    "tol": 1e-08,
+    "clip": 1e-15
+  },
+  "lgb": {
+    "params": {
+      "objective": "multiclass",
+      "metric": "multi_logloss",
+      "boosting_type": "gbdt",
+      "learning_rate": 0.03,
+      "num_leaves": 255,
+      "max_depth": -1,
+      "min_data_in_leaf": 20,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 3.0,
+      "verbosity": -1,
+      "num_threads": -1,
+      "force_row_wise": true
+    },
+    "cv": {
+      "num_boost_round": 12000,
+      "early_stopping_rounds": 250,
+      "log_every": 200
+    },
+    "final": {
+      "num_boost_round": 20000,
+      "early_stopping_rounds": 300,
+      "log_every": 200
+    }
+  },
+  "final": {
+    "seeds": [
+      42,
+      202,
+      777,
+      999,
+      2024
+    ],
+    "rounds_policy": "from_cv_median",
+    "scale": 1.05,
+    "min_rounds": 80,
+    "max_rounds": 2500,
+    "fallback_rounds": 600,
+    "fixed_rounds": 600,
+    "diagnostic": {
+      "enabled": true,
+      "holdout_frac": 0.15,
+      "seed": 777
+    }
+  }
+}

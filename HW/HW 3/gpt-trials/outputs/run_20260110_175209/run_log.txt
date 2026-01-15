@@ -1,0 +1,124 @@
+[Run] out_dir=outputs/run_20260110_175209
+[Align] xgb.Elevation: mean 2749.32->2964.98, std 417.66->273.16 (mean+std match)
+[Align] catlgb.Elevation: mean 2749.32->2964.98, std 417.66->273.16 (mean+std match)
+[CV] strategy=spatial_group | total_splits=15
+[200]	train's auc: 0.987269	valid's auc: 0.962025
+[400]	train's auc: 0.996685	valid's auc: 0.967762
+[600]	train's auc: 0.999153	valid's auc: 0.970092
+[800]	train's auc: 0.999802	valid's auc: 0.97095
+[1000]	train's auc: 0.999962	valid's auc: 0.971272
+[1200]	train's auc: 0.999993	valid's auc: 0.971494
+[1400]	train's auc: 0.999999	valid's auc: 0.971755
+[1600]	train's auc: 1	valid's auc: 0.97189
+[1800]	train's auc: 1	valid's auc: 0.972184
+[2000]	train's auc: 1	valid's auc: 0.97225
+[CovShift] adversarial AUC(train vs test)=0.972335 | best_iter=1943
+[Saved] outputs/run_20260110_175209/covshift_stats.csv
+[CovShift] weights: mean=0.4090 std=0.5012 min=0.3000 max=3.0000
+[CV] xgb seed=42 fold=0 best_iter=230
+[CV] xgb seed=42 fold=1 best_iter=152
+[CV] xgb seed=42 fold=2 best_iter=146
+[CV] xgb seed=42 fold=3 best_iter=123
+[CV] xgb seed=42 fold=4 best_iter=142
+[CV] xgb seed=2023 fold=0 best_iter=196
+[CV] xgb seed=2023 fold=1 best_iter=110
+[CV] xgb seed=2023 fold=2 best_iter=157
+[CV] xgb seed=2023 fold=3 best_iter=152
+[CV] xgb seed=2023 fold=4 best_iter=127
+[CV] xgb seed=777 fold=0 best_iter=181
+[CV] xgb seed=777 fold=1 best_iter=144
+[CV] xgb seed=777 fold=2 best_iter=138
+[CV] xgb seed=777 fold=3 best_iter=127
+[CV] xgb seed=777 fold=4 best_iter=204
+[Saved] outputs/run_20260110_175209/xgb_oof_metrics.csv
+[OOF] xgb: logloss=0.711345 acc=0.703175
+
+[Report] xgb
+              precision    recall  f1-score   support
+
+           0     0.6213    0.7009    0.6587      2160
+           1     0.5448    0.6384    0.5879      2160
+           2     0.5962    0.6440    0.6192      2160
+           3     0.8638    0.8630    0.8634      2160
+           4     0.8105    0.6653    0.7307      2160
+           5     0.6589    0.5866    0.6206      2160
+           6     0.9059    0.8241    0.8630      2160
+
+    accuracy                         0.7032     15120
+   macro avg     0.7145    0.7032    0.7062     15120
+weighted avg     0.7145    0.7032    0.7062     15120
+
+[CV] cat seed=42 fold=0 best_iter=428
+[CV] cat seed=42 fold=1 best_iter=637
+[CV] cat seed=42 fold=2 best_iter=447
+[CV] cat seed=42 fold=3 best_iter=228
+[CV] cat seed=42 fold=4 best_iter=428
+[CV] cat seed=2023 fold=0 best_iter=737
+[CV] cat seed=2023 fold=1 best_iter=272
+[CV] cat seed=2023 fold=2 best_iter=442
+[CV] cat seed=2023 fold=3 best_iter=636
+[CV] cat seed=2023 fold=4 best_iter=222
+[CV] cat seed=777 fold=0 best_iter=936
+[CV] cat seed=777 fold=1 best_iter=245
+[CV] cat seed=777 fold=2 best_iter=510
+[CV] cat seed=777 fold=3 best_iter=226
+[CV] cat seed=777 fold=4 best_iter=594
+[Saved] outputs/run_20260110_175209/cat_oof_metrics.csv
+[OOF] cat: logloss=0.685328 acc=0.712368
+
+[Report] cat
+              precision    recall  f1-score   support
+
+           0     0.6252    0.7042    0.6623      2160
+           1     0.5707    0.6204    0.5945      2160
+           2     0.6078    0.6278    0.6176      2160
+           3     0.8558    0.8931    0.8740      2160
+           4     0.8179    0.7093    0.7597      2160
+           5     0.6518    0.6074    0.6288      2160
+           6     0.9050    0.8245    0.8629      2160
+
+    accuracy                         0.7124     15120
+   macro avg     0.7192    0.7124    0.7143     15120
+weighted avg     0.7192    0.7124    0.7143     15120
+
+[CV] lgb seed=42 fold=0 best_iter=145
+[CV] lgb seed=42 fold=1 best_iter=99
+[CV] lgb seed=42 fold=2 best_iter=105
+[CV] lgb seed=42 fold=3 best_iter=76
+[CV] lgb seed=42 fold=4 best_iter=133
+[CV] lgb seed=2023 fold=0 best_iter=125
+[CV] lgb seed=2023 fold=1 best_iter=86
+[CV] lgb seed=2023 fold=2 best_iter=109
+[CV] lgb seed=2023 fold=3 best_iter=104
+[CV] lgb seed=2023 fold=4 best_iter=107
+[CV] lgb seed=777 fold=0 best_iter=129
+[CV] lgb seed=777 fold=1 best_iter=104
+[CV] lgb seed=777 fold=2 best_iter=108
+[CV] lgb seed=777 fold=3 best_iter=93
+[CV] lgb seed=777 fold=4 best_iter=135
+[Saved] outputs/run_20260110_175209/lgb_oof_metrics.csv
+[OOF] lgb: logloss=0.716212 acc=0.705225
+
+[Report] lgb
+              precision    recall  f1-score   support
+
+           0     0.6341    0.6917    0.6616      2160
+           1     0.5495    0.6324    0.5880      2160
+           2     0.5862    0.6468    0.6150      2160
+           3     0.8513    0.8509    0.8511      2160
+           4     0.8329    0.6694    0.7423      2160
+           5     0.6563    0.5958    0.6246      2160
+           6     0.9000    0.8495    0.8740      2160
+
+    accuracy                         0.7052     15120
+   macro avg     0.7158    0.7052    0.7081     15120
+weighted avg     0.7158    0.7052    0.7081     15120
+
+[Blend] best weights={'xgb': 0.35000000000000003, 'cat': 0.65, 'lgb': 0.0} | oof_logloss=0.675973
+[FinalRounds] xgb: median_cv_best=146.0 -> final_iters=200
+[FinalRounds] cat: median_cv_best=442.0 -> final_iters=500
+[FinalRounds] lgb: median_cv_best=107.0 -> final_iters=300
+[Blend] applied weights to final test proba
+[Saved] outputs/run_20260110_175209/submission.csv
+[Saved] outputs/run_20260110_175209/predicted_class_distribution.csv
+[Done]

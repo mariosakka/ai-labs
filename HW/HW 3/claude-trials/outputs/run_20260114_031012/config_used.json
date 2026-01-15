@@ -1,0 +1,85 @@
+{
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv"
+  },
+  "features": {
+    "create_3d_hydrology_distance": true,
+    "create_hillshade_features": true,
+    "create_aspect_circular": true,
+    "create_log_distances": true
+  },
+  "covariate_shift": {
+    "enabled": true,
+    "max_test_rows": null,
+    "num_boost_round": 2500,
+    "early_stopping_rounds": 150,
+    "power": 1.0,
+    "clip_min": 0.1,
+    "clip_max": 10.0,
+    "detector_params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "verbosity": -1,
+      "force_row_wise": true,
+      "seed": 42
+    }
+  },
+  "label_shift": {
+    "enabled": false,
+    "max_iter": 200,
+    "tol": 1e-08,
+    "_comment": "EM algorithm to estimate test class prior and adjust predictions"
+  },
+  "cv": {
+    "n_folds": 5,
+    "seeds": [
+      42,
+      2023,
+      777
+    ]
+  },
+  "final": {
+    "seeds": [
+      42,
+      202,
+      999,
+      1337,
+      2024
+    ]
+  },
+  "catboost": {
+    "common": {
+      "loss_function": "MultiClass",
+      "eval_metric": "MultiClass",
+      "task_type": "CPU",
+      "verbose": false,
+      "thread_count": -1,
+      "boosting_type": "Plain",
+      "allow_writing_files": false
+    },
+    "iterations": 4000,
+    "learning_rate": 0.07,
+    "depth": 8,
+    "l2_leaf_reg": 4.0,
+    "early_stopping_rounds": 200
+  },
+  "_comments": {
+    "approach": "GPT's covariate shift weighting approach - safer than domain adaptation",
+    "improvements_v2": {
+      "weight_normalization": "CRITICAL: Weights now normalized to mean=1",
+      "all_test_data": "Using all 565k test samples for better weight estimation",
+      "more_seeds": "3 CV seeds + 7 final seeds for more robust ensemble",
+      "softer_clipping": "Clip weights 0.1-10 instead of 0.05-20",
+      "label_shift_option": "Optional EM-based test prior estimation"
+    }
+  }
+}

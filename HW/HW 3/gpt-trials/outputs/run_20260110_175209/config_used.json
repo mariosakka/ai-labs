@@ -1,0 +1,217 @@
+{
+  "modes": {
+    "cv": "fast",
+    "final": "slow"
+  },
+  "run": {
+    "do_cv": true,
+    "do_final": true,
+    "do_xgb": true,
+    "do_cat": true,
+    "do_lgb": true,
+    "do_blend": true
+  },
+  "paths": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "sample_submission": "sample_submission.csv"
+  },
+  "eda": {
+    "show_plots": true,
+    "run_basic_eda": true,
+    "plot_outliers": false,
+    "max_boxplots": 10,
+    "corr_annotate": true,
+    "corr_fmt": "{:.2f}",
+    "corr_figsize": [
+      9,
+      7
+    ]
+  },
+  "overfit": {
+    "enabled": true,
+    "plot_mean_learning_curves": true,
+    "save_mean_learning_curves_csv": true,
+    "plot_final_diagnostic_curves": true,
+    "final_diag_valid_frac": 0.15,
+    "final_diag_seed": 777
+  },
+  "cv": {
+    "folds": 5,
+    "seeds": [
+      42,
+      2023,
+      777
+    ],
+    "predict_test": "auto",
+    "strategy": "spatial_group",
+    "n_spatial_clusters": 20,
+    "spatial_group_cols": [
+      "Elevation",
+      "Slope",
+      "Horizontal_Distance_To_Roadways",
+      "Horizontal_Distance_To_Fire_Points",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm"
+    ],
+    "spatial_group_exclude_cols": [
+      "Soil_Type_Index",
+      "Wilderness_Area_Index"
+    ]
+  },
+  "final": {
+    "seeds": [
+      42,
+      202,
+      999,
+      1337,
+      2024
+    ],
+    "rounds_policy": "from_fast_cv"
+  },
+  "predict": {
+    "chunk_size": 250000
+  },
+  "label_shift": {
+    "enabled": false,
+    "max_iter": 200,
+    "tol": 1e-08,
+    "clip": 1e-15
+  },
+  "covshift": {
+    "enabled": true,
+    "clip_min": 0.3,
+    "clip_max": 3.0,
+    "lgb_params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "verbosity": -1,
+      "num_threads": -1,
+      "force_row_wise": true
+    },
+    "num_boost_round": 2500,
+    "early_stopping_rounds": 150
+  },
+  "hardware": {
+    "cat_use_gpu": false,
+    "cat_gpu_devices": "0",
+    "lgb_use_gpu": false
+  },
+  "xgb": {
+    "common": {
+      "objective": "multi:softprob",
+      "eval_metric": "mlogloss",
+      "lambda": 2.0,
+      "min_child_weight": 1.0,
+      "verbosity": 0,
+      "nthread": -1,
+      "tree_method": "hist"
+    },
+    "fast": {
+      "max_depth": 8,
+      "eta": 0.06,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "num_boost_round": 4000,
+      "early_stopping_rounds": 120
+    },
+    "slow": {
+      "max_depth": 9,
+      "eta": 0.04,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "num_boost_round": 9000,
+      "early_stopping_rounds": 200
+    },
+    "final_scale": 1.1,
+    "final_min": 200
+  },
+  "cat": {
+    "common": {
+      "loss_function": "MultiClass",
+      "eval_metric": "MultiClass",
+      "verbose": false,
+      "thread_count": -1,
+      "boosting_type": "Plain",
+      "allow_writing_files": false
+    },
+    "fast": {
+      "iterations": 6000,
+      "learning_rate": 0.07,
+      "depth": 8,
+      "l2_leaf_reg": 4.0,
+      "od_type": "Iter",
+      "od_wait": 200
+    },
+    "slow": {
+      "iterations": 12000,
+      "learning_rate": 0.04,
+      "depth": 9,
+      "l2_leaf_reg": 4.0,
+      "od_type": "Iter",
+      "od_wait": 300
+    },
+    "final_scale": 1.1,
+    "final_min": 500
+  },
+  "lgb": {
+    "common": {
+      "objective": "multiclass",
+      "metric": "multi_logloss",
+      "verbosity": -1,
+      "num_threads": -1,
+      "force_row_wise": true
+    },
+    "fast": {
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "max_depth": -1,
+      "min_data_in_leaf": 30,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.85,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "num_boost_round": 6000,
+      "early_stopping_rounds": 150
+    },
+    "slow": {
+      "learning_rate": 0.03,
+      "num_leaves": 255,
+      "max_depth": -1,
+      "min_data_in_leaf": 20,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "lambda_l2": 2.0,
+      "num_boost_round": 12000,
+      "early_stopping_rounds": 250
+    },
+    "final_scale": 1.1,
+    "final_min": 300
+  },
+  "blend": {
+    "weight_step": 0.05
+  },
+  "domain_adaptation": {
+    "enabled": true,
+    "method": "mean_std",
+    "cols": [
+      "Elevation"
+    ],
+    "clip_quantiles": [
+      0.001,
+      0.999
+    ],
+    "verbose": true
+  }
+}

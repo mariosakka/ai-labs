@@ -1,0 +1,126 @@
+[Run] out_dir=outputs/run_20260110_184935
+[Align] Elevation: mean 2749.32->2964.98, std 417.66->273.16 (mean+std match)
+[200]	train's auc: 0.979006	valid's auc: 0.948541
+[400]	train's auc: 0.994242	valid's auc: 0.95475
+[600]	train's auc: 0.998488	valid's auc: 0.957177
+[800]	train's auc: 0.999629	valid's auc: 0.958385
+[1000]	train's auc: 0.999933	valid's auc: 0.958898
+[1200]	train's auc: 0.999987	valid's auc: 0.95926
+[1400]	train's auc: 0.999998	valid's auc: 0.959335
+[1600]	train's auc: 1	valid's auc: 0.959294
+[CovShift] adversarial AUC(train vs test)=0.959372 | best_iter=1520 | alpha=0.5000 | factor=1.0000
+[CovShift] weights: mean=1.0000 std=1.5460 min=0.6824 max=10.9177
+[CV] strategy=spatial_group | total_splits=25
+[200]	train's multi_logloss: 0.0692714	valid's multi_logloss: 0.645142
+[400]	train's multi_logloss: 0.0230864	valid's multi_logloss: 0.684439
+[CV] lgb seed=42 fold=0 best_iter=176
+[200]	train's multi_logloss: 0.0712167	valid's multi_logloss: 0.575229
+[400]	train's multi_logloss: 0.0235874	valid's multi_logloss: 0.580716
+[CV] lgb seed=42 fold=1 best_iter=304
+[200]	train's multi_logloss: 0.0724172	valid's multi_logloss: 0.480834
+[400]	train's multi_logloss: 0.0240741	valid's multi_logloss: 0.472257
+[600]	train's multi_logloss: 0.012912	valid's multi_logloss: 0.482737
+[CV] lgb seed=42 fold=2 best_iter=358
+[200]	train's multi_logloss: 0.0697487	valid's multi_logloss: 0.727069
+[400]	train's multi_logloss: 0.023099	valid's multi_logloss: 0.763577
+[CV] lgb seed=42 fold=3 best_iter=176
+[200]	train's multi_logloss: 0.0665577	valid's multi_logloss: 0.584195
+[400]	train's multi_logloss: 0.0219606	valid's multi_logloss: 0.57899
+[CV] lgb seed=42 fold=4 best_iter=280
+[200]	train's multi_logloss: 0.0692714	valid's multi_logloss: 0.645142
+[400]	train's multi_logloss: 0.0230864	valid's multi_logloss: 0.684439
+[CV] lgb seed=202 fold=0 best_iter=176
+[200]	train's multi_logloss: 0.0712167	valid's multi_logloss: 0.575229
+[400]	train's multi_logloss: 0.0235874	valid's multi_logloss: 0.580716
+[CV] lgb seed=202 fold=1 best_iter=304
+[200]	train's multi_logloss: 0.0724172	valid's multi_logloss: 0.480834
+[400]	train's multi_logloss: 0.0240741	valid's multi_logloss: 0.472257
+[600]	train's multi_logloss: 0.012912	valid's multi_logloss: 0.482737
+[CV] lgb seed=202 fold=2 best_iter=358
+[200]	train's multi_logloss: 0.0697487	valid's multi_logloss: 0.727069
+[400]	train's multi_logloss: 0.023099	valid's multi_logloss: 0.763577
+[CV] lgb seed=202 fold=3 best_iter=176
+[200]	train's multi_logloss: 0.0665577	valid's multi_logloss: 0.584195
+[400]	train's multi_logloss: 0.0219606	valid's multi_logloss: 0.57899
+[CV] lgb seed=202 fold=4 best_iter=280
+[200]	train's multi_logloss: 0.0692714	valid's multi_logloss: 0.645142
+[400]	train's multi_logloss: 0.0230864	valid's multi_logloss: 0.684439
+[CV] lgb seed=777 fold=0 best_iter=176
+[200]	train's multi_logloss: 0.0712167	valid's multi_logloss: 0.575229
+[400]	train's multi_logloss: 0.0235874	valid's multi_logloss: 0.580716
+[CV] lgb seed=777 fold=1 best_iter=304
+[200]	train's multi_logloss: 0.0724172	valid's multi_logloss: 0.480834
+[400]	train's multi_logloss: 0.0240741	valid's multi_logloss: 0.472257
+[600]	train's multi_logloss: 0.012912	valid's multi_logloss: 0.482737
+[CV] lgb seed=777 fold=2 best_iter=358
+[200]	train's multi_logloss: 0.0697487	valid's multi_logloss: 0.727069
+[400]	train's multi_logloss: 0.023099	valid's multi_logloss: 0.763577
+[CV] lgb seed=777 fold=3 best_iter=176
+[200]	train's multi_logloss: 0.0665577	valid's multi_logloss: 0.584195
+[400]	train's multi_logloss: 0.0219606	valid's multi_logloss: 0.57899
+[CV] lgb seed=777 fold=4 best_iter=280
+[200]	train's multi_logloss: 0.0692714	valid's multi_logloss: 0.645142
+[400]	train's multi_logloss: 0.0230864	valid's multi_logloss: 0.684439
+[CV] lgb seed=999 fold=0 best_iter=176
+[200]	train's multi_logloss: 0.0712167	valid's multi_logloss: 0.575229
+[400]	train's multi_logloss: 0.0235874	valid's multi_logloss: 0.580716
+[CV] lgb seed=999 fold=1 best_iter=304
+[200]	train's multi_logloss: 0.0724172	valid's multi_logloss: 0.480834
+[400]	train's multi_logloss: 0.0240741	valid's multi_logloss: 0.472257
+[600]	train's multi_logloss: 0.012912	valid's multi_logloss: 0.482737
+[CV] lgb seed=999 fold=2 best_iter=358
+[200]	train's multi_logloss: 0.0697487	valid's multi_logloss: 0.727069
+[400]	train's multi_logloss: 0.023099	valid's multi_logloss: 0.763577
+[CV] lgb seed=999 fold=3 best_iter=176
+[200]	train's multi_logloss: 0.0665577	valid's multi_logloss: 0.584195
+[400]	train's multi_logloss: 0.0219606	valid's multi_logloss: 0.57899
+[CV] lgb seed=999 fold=4 best_iter=280
+[200]	train's multi_logloss: 0.0692714	valid's multi_logloss: 0.645142
+[400]	train's multi_logloss: 0.0230864	valid's multi_logloss: 0.684439
+[CV] lgb seed=2024 fold=0 best_iter=176
+[200]	train's multi_logloss: 0.0712167	valid's multi_logloss: 0.575229
+[400]	train's multi_logloss: 0.0235874	valid's multi_logloss: 0.580716
+[CV] lgb seed=2024 fold=1 best_iter=304
+[200]	train's multi_logloss: 0.0724172	valid's multi_logloss: 0.480834
+[400]	train's multi_logloss: 0.0240741	valid's multi_logloss: 0.472257
+[600]	train's multi_logloss: 0.012912	valid's multi_logloss: 0.482737
+[CV] lgb seed=2024 fold=2 best_iter=358
+[200]	train's multi_logloss: 0.0697487	valid's multi_logloss: 0.727069
+[400]	train's multi_logloss: 0.023099	valid's multi_logloss: 0.763577
+[CV] lgb seed=2024 fold=3 best_iter=176
+[200]	train's multi_logloss: 0.0665577	valid's multi_logloss: 0.584195
+[400]	train's multi_logloss: 0.0219606	valid's multi_logloss: 0.57899
+[CV] lgb seed=2024 fold=4 best_iter=280
+[OOF] lgb: logloss=0.597537 acc=0.771693
+
+[Report] lgb
+              precision    recall  f1-score   support
+
+           0     0.6389    0.6866    0.6619      2160
+           1     0.6145    0.6634    0.6380      2160
+           2     0.7433    0.7801    0.7612      2160
+           3     0.9152    0.9296    0.9224      2160
+           4     0.8535    0.7690    0.8091      2160
+           5     0.7692    0.7421    0.7554      2160
+           6     0.9084    0.8310    0.8680      2160
+
+    accuracy                         0.7717     15120
+   macro avg     0.7776    0.7717    0.7737     15120
+weighted avg     0.7776    0.7717    0.7737     15120
+
+[FinalRounds] policy=from_cv_median -> final_rounds=294
+[200]	train's multi_logloss: 0.0703906	valid's multi_logloss: 0.388312
+[400]	train's multi_logloss: 0.0233086	valid's multi_logloss: 0.378068
+[600]	train's multi_logloss: 0.0124809	valid's multi_logloss: 0.388628
+[200]	train's multi_logloss: 0.0673321
+[200]	train's multi_logloss: 0.0673321
+[200]	train's multi_logloss: 0.0673321
+[200]	train's multi_logloss: 0.0673321
+[200]	train's multi_logloss: 0.0673321
+[LabelShift] cv: estimated pi_test=[0.203053 0.626459 0.051656 0.013269 0.       0.080178 0.025385]
+[Saved] outputs/run_20260110_184935/submission_cv.csv
+[LabelShift] final: estimated pi_test=[0.214419 0.597567 0.0542   0.016346 0.       0.086517 0.03095 ]
+[Saved] outputs/run_20260110_184935/submission_final.csv
+[LabelShift] blend: estimated pi_test=[0.208584 0.61318  0.052796 0.014346 0.       0.083389 0.027705]
+[Saved] outputs/run_20260110_184935/submission_blend.csv
+[Done]

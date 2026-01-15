@@ -188,6 +188,7 @@ def create_features(df: pd.DataFrame, config: Dict[str, Any]) -> pd.DataFrame:
         df["Hillshade_Range"] = (
             df[hillshade_cols].max(axis=1) - df[hillshade_cols].min(axis=1)
         ).astype(np.float32)
+        df["Hillshade_Var"] = df[hillshade_cols].var(axis=1).astype(np.float32)
 
     # Circular aspect encoding
     if features.get('create_aspect_circular', True):
@@ -201,6 +202,57 @@ def create_features(df: pd.DataFrame, config: Dict[str, Any]) -> pd.DataFrame:
                     "Horizontal_Distance_To_Fire_Points",
                     "Horizontal_Distance_To_Hydrology"]:
             df[f"{col}_Log1p"] = np.log1p(df[col].clip(lower=0)).astype(np.float32)
+
+    # Elevation-Slope interaction
+    if features.get('create_elevation_slope_interaction', True):
+        df["Elevation_x_Slope"] = (df["Elevation"] * df["Slope"]).astype(np.float32)
+        # Elevation per unit slope (how elevation changes with terrain steepness)
+        df["Elevation_per_Slope"] = (df["Elevation"] / (df["Slope"] + 1)).astype(np.float32)
+
+    # Distance ratios (relative positions)
+    if features.get('create_distance_ratios', True):
+        # Ratio of horizontal to vertical hydrology distance
+        df["Hydrology_HV_Ratio"] = (
+            df["Horizontal_Distance_To_Hydrology"] /
+            (np.abs(df["Vertical_Distance_To_Hydrology"]) + 1)
+        ).astype(np.float32)
+
+        # Ratio of roadway to fire point distance
+        df["Road_Fire_Ratio"] = (
+            df["Horizontal_Distance_To_Roadways"] /
+            (df["Horizontal_Distance_To_Fire_Points"] + 1)
+        ).astype(np.float32)
+
+        # Ratio of roadway to hydrology distance
+        df["Road_Hydro_Ratio"] = (
+            df["Horizontal_Distance_To_Roadways"] /
+            (df["Horizontal_Distance_To_Hydrology"] + 1)
+        ).astype(np.float32)
+
+    # Combined distance features
+    if features.get('create_combined_distances', True):
+        # Total horizontal distance to infrastructure
+        df["Total_Horiz_Distance"] = (
+            df["Horizontal_Distance_To_Roadways"] +
+            df["Horizontal_Distance_To_Fire_Points"] +
+            df["Horizontal_Distance_To_Hydrology"]
+        ).astype(np.float32)
+
+        # Mean horizontal distance
+        df["Mean_Horiz_Distance"] = (df["Total_Horiz_Distance"] / 3).astype(np.float32)
+
+    # Elevation per distance (terrain accessibility)
+    if features.get('create_elevation_distance_features', True):
+        df["Elevation_per_Road"] = (
+            df["Elevation"] / (df["Horizontal_Distance_To_Roadways"] + 1)
+        ).astype(np.float32)
+        df["Elevation_per_Hydro"] = (
+            df["Elevation"] / (df["Horizontal_Distance_To_Hydrology"] + 1)
+        ).astype(np.float32)
+
+    # Hillshade-Slope interaction
+    if features.get('create_hillshade_slope_interaction', True):
+        df["Hillshade_Mean_x_Slope"] = (df["Hillshade_Mean"] * df["Slope"]).astype(np.float32)
 
     # Cast to float32 (except categorical indices)
     cat_indices = ["Wilderness_Index", "Soil_Index"]
@@ -450,16 +502,48 @@ def train_catboost_cv(
     return oof_preds, fold_metrics
 
 
+def compute_final_iterations(fold_metrics: pd.DataFrame, config: Dict[str, Any]) -> int:
+    """
+    Compute optimal iterations for final training based on CV results.
+
+    Uses median of CV best iterations, scaled by a factor.
+    """
+    final_config = config.get('final', {})
+    cat_config = config['catboost']
+
+    policy = final_config.get('iterations_policy', 'from_cv')
+
+    if policy == 'fixed':
+        return cat_config['iterations']
+
+    # Use CV-based iterations
+    cv_iters = fold_metrics['best_iter'].values
+    median_iter = int(np.median(cv_iters))
+
+    scale = final_config.get('iterations_scale', 1.1)
+    min_iter = final_config.get('iterations_min', 500)
+    max_iter = final_config.get('iterations_max', cat_config['iterations'])
+
+    final_iter = int(median_iter * scale)
+    final_iter = max(min_iter, min(max_iter, final_iter))
+
+    return final_iter
+
+
 def train_catboost_final(
     X: pd.DataFrame,
     y: np.ndarray,
     X_test: pd.DataFrame,
     config: Dict[str, Any],
     sample_weights: np.ndarray,
-    categorical_features: List[str]
+    categorical_features: List[str],
+    iterations: int
 ) -> np.ndarray:
     """
     Train final CatBoost models on full training data.
+
+    Args:
+        iterations: Number of iterations (computed from CV)
 
     Returns:
         test_predictions: Test predictions (n_test, n_classes)
@@ -471,7 +555,7 @@ def train_catboost_final(
     n_classes = len(np.unique(y))
     test_preds = np.zeros((len(X_test), n_classes), dtype=np.float32)
 
-    print_section(f"Training Final CatBoost Models\nSeeds: {len(seeds)} | Iterations: {cat_config['iterations']}")
+    print_section(f"Training Final CatBoost Models\nSeeds: {len(seeds)} | Iterations: {iterations}")
 
     train_pool = Pool(
         X,
@@ -484,7 +568,7 @@ def train_catboost_final(
         params = {
             **cat_config['common'],
             'random_seed': seed,
-            'iterations': cat_config['iterations'],
+            'iterations': iterations,
             'learning_rate': cat_config['learning_rate'],
             'depth': cat_config['depth'],
             'l2_leaf_reg': cat_config['l2_leaf_reg']
@@ -580,9 +664,15 @@ def main():
             os.path.join(out_dir, 'oof_metrics.csv'), index=False
         )
 
+        # Compute final iterations based on CV
+        final_iterations = compute_final_iterations(fold_metrics, config)
+        cv_median = int(np.median(fold_metrics['best_iter'].values))
+        print(f"\nCV median iterations: {cv_median}")
+        print(f"Final training iterations: {final_iterations} (scaled by {config.get('final', {}).get('iterations_scale', 1.1)}x)")
+
         # Final training
         test_preds = train_catboost_final(
-            X, y, X_test, config, sample_weights, categorical_cols
+            X, y, X_test, config, sample_weights, categorical_cols, final_iterations
         )
 
         # Apply label shift correction if enabled

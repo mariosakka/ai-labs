@@ -1,0 +1,110 @@
+{
+    "paths": {
+        "train": "train.csv",
+        "test": "test.csv",
+        "sample_submission": "sample_submission.csv"
+    },
+    "plots": {
+        "show_plots": true,
+        "save_plots": true,
+        "dpi": 160
+    },
+    "domain_adaptation": {
+        "enabled": true,
+        "method": "mean_std",
+        "align_cols": [
+            "Elevation"
+        ],
+        "clip_quantiles": [
+            0.001,
+            0.999
+        ],
+        "plot_alignment": false,
+        "plot_sample_n": 150000,
+        "plot_bins": 60
+    },
+    "leak_protection": {
+        "random_seed": 42,
+        "drop_columns": [],
+        "elevation_blur_meters": 10.0,
+        "elevation_noise_std_train": 4.0,
+        "elevation_noise_std_test": 0.0,
+        "soil_type_noise_prob_train": 0.03,
+        "soil_type_noise_prob_test": 0.0,
+        "apply_to_test": false
+    },
+    "checks": {
+        "check_leakage": true,
+        "leakage_holdout_frac": 0.2,
+        "leakage_seed": 42,
+        "leakage_num_boost_round": 600,
+        "leakage_early_stopping_rounds": 80,
+        "leakage_lgb_params": {
+            "objective": "binary",
+            "metric": "auc",
+            "learning_rate": 0.05,
+            "num_leaves": 31,
+            "min_data_in_leaf": 200,
+            "feature_fraction": 0.9,
+            "bagging_fraction": 0.9,
+            "bagging_freq": 1,
+            "lambda_l2": 2.0,
+            "verbosity": -1
+        }
+    },
+    "cv": {
+        "strategy": "spatial_group",
+        "n_spatial_clusters": 20,
+        "spatial_group_cols": [
+            "Elevation",
+            "Slope",
+            "Horizontal_Distance_To_Roadways",
+            "Horizontal_Distance_To_Fire_Points",
+            "Horizontal_Distance_To_Hydrology",
+            "Vertical_Distance_To_Hydrology"
+        ],
+        "spatial_group_exclude_cols": [
+            "Soil_Type_Index",
+            "Wilderness_Area_Index"
+        ],
+        "folds": 5,
+        "seeds": [
+            42,
+            2023,
+            777
+        ]
+    },
+    "run": {
+        "predict_test_in_cv": false
+    },
+    "final": {
+        "enabled": true,
+        "seeds": [
+            42,
+            2023,
+            777
+        ],
+        "iters_policy": "from_cv",
+        "iters_scale": 1.08,
+        "iters_min": 800
+    },
+    "train": {
+        "num_boost_round": 9000,
+        "early_stopping_rounds": 300
+    },
+    "lgb_params": {
+        "objective": "multiclass",
+        "metric": "multi_logloss",
+        "boosting_type": "gbdt",
+        "learning_rate": 0.05,
+        "num_leaves": 255,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "subsample": 0.85,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 3.0,
+        "verbosity": -1,
+        "n_jobs": -1,
+        "force_row_wise": true
+    }
+}
